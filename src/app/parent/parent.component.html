@@ -1,0 +1,17 @@
+<!-- <app-child [message]="messageValue"></app-child> -->
+
+<app-child *ngFor="let p of productList" [productDetail]="p" (added)="addedSuccessMesage($event)"></app-child>
+<ng-container [ngTemplateOutlet]="userTemplate" [ngTemplateOutletContext]="user">
+</ng-container>
+<!-- <app-child [user]="user"></app-child> -->
+
+<app-child>
+    <h3>Hi!! {{user.name}}</h3>
+    <p>Mick testing 1!2!3!!!!</p>
+    <h3>Hello there!!!</h3>
+</app-child>
+
+<ng-template #userTemplate let-name="name" let-message="messageValue">
+    <p>Hello {{ name }}!</p>
+    <p>{{ messageValue }}!</p>
+</ng-template>
